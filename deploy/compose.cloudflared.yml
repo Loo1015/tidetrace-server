@@ -1,0 +1,26 @@
+services:
+  api:
+    image: ghcr.io/loo1015/tidetrace-server:latest
+    container_name: tidetrace-server
+    env_file:
+      - .env
+    environment:
+      - APP_ENV=production
+      - DATABASE_URL=sqlite+aiosqlite:////data/tidetrace.db
+      - LOCAL_MEDIA_DIR=/data/media
+    volumes:
+      - tidetrace_data:/data
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: tidetrace-tunnel
+    depends_on:
+      - api
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    restart: unless-stopped
+
+volumes:
+  tidetrace_data:

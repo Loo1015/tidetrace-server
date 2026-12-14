@@ -1,0 +1,22 @@
+# 汐迹 · Tidetrace Caddy 自动 HTTPS 反代模板
+# 将 your-domain.example 替换为你的实际域名
+
+your-domain.example {
+    encode gzip zstd
+
+    handle /api/agent/* {
+        reverse_proxy api:8000 {
+            flush_interval -1
+        }
+    }
+
+    handle /api/* {
+        reverse_proxy api:8000
+    }
+
+    handle {
+        root * /srv/tidetrace-web
+        try_files {path} /index.html
+        file_server
+    }
+}

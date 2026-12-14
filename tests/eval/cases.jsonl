@@ -1,0 +1,2 @@
+{"id": "case-001", "description": "短快记：甩图+一句话，应走 quick_record 并推荐归属幕", "input": {"text": "今天和老周在玉林吃夜宵，拍了这张合影", "has_media": true}, "expect": {"mode": "quick_record", "must_have_draft": true}}
+{"id": "case-002", "description": "长倾诉：情绪叙事未收尾，应走 companion_chat 且不打断弹填表", "input": {"text": "跟你说个事，今晚下班回家路过旧书店，突然想起大学那年...", "has_media": false}, "expect": {"mode": "companion_chat", "prompts_empty": true}}
